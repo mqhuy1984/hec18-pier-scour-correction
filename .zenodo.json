@@ -35,5 +35,6 @@
       "relation": "isDerivedFrom",
       "scheme": "doi"
     }
-  ]
+  ],
+  "version": "1.6"
 }

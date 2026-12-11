@@ -48,7 +48,7 @@ s2b = s2b[["5 terms (with ln y/a)", "4 terms (adopted)", "2 terms (ln a/D50, θ 
 # ---------------------------------------------------------------- S3
 eb = pd.read_csv(OUT / "week5_extrap_bootstrap.csv")
 w = eb[eb["method"] == "weighted"].copy(); w["Experiment"] = w["split"].map(SPLIT_EN); w = w.set_index("Experiment").reindex(ORDER)
-models = [("M3", "M3‑S6"), ("M4", "M4"), ("M5", "M5"), ("RF4", "RF4"), ("RF5", "RF5"), ("GPR5", "GPR5")]
+models = [("M3", "M3‑S6"), ("M4", "M4"), ("M5", "M5"), ("RF4", "RF4"), ("RF5", "RF5"), ("GPR5", "GP5")]
 
 
 def ci(m, k, scale=1.0, f="{:.2f}"):
@@ -131,7 +131,7 @@ The four‑term variant has the same in‑distribution accuracy as the five‑te
 
 ## S3. Extrapolation: bridge‑bootstrap results for all models
 
-Each experiment is one train/test split; uncertainty is from 2,000 bootstrap resamples of test bridges (90% intervals). M3‑S6: four‑term log‑linear correction; M4/RF4: direct XGBoost / random forest; M5/RF5/GPR5: residual XGBoost / random forest / Gaussian process.
+Each experiment is one train/test split; uncertainty is from 2,000 bootstrap resamples of test bridges (90% intervals). M3‑S6: four‑term log‑linear correction; M4/RF4: direct XGBoost / random forest; M5/RF5/GP5: residual XGBoost / random forest / Gaussian process.
 
 **Table S3a.** Ratio of extrapolated MAE to the MAE of the same rows under bridge‑grouped CV.
 

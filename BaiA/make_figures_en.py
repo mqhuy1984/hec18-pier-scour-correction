@@ -24,7 +24,7 @@ MODEL_COLOR = {"M3_S6": SLOTS[0], "M4": SLOTS[1], "M5": SLOTS[2], "RF4": SLOTS[3
                "GPR5": SLOTS[5], "CQR": SLOTS[6], "M0": "#898781", "M3": "#86b6ef", "M5u": "#9ec5f4"}
 MODEL_LABEL = {"M0": "HEC-18", "M2": "HEC-18 × const.", "M3": "Linear (11 terms)", "M3_S6": "Linear (4 terms)",
                "M4": "XGB direct", "M5": "XGB residual", "M5u": "XGB residual (unconstr.)", "RF4": "RF direct",
-               "RF5": "RF residual", "GPR5": "GPR residual", "CQR": "CQR"}
+               "RF5": "RF residual", "GPR5": "GP residual", "CQR": "CQR"}
 SPLIT_EN = {"USA → ngoài Mỹ": "USA → non-USA", "bn ≤ 3 → bn > 5 m": "bn ≤ 3 → > 5 m", "bn ≤ 3 → 3–5 m": "bn ≤ 3 → 3–5 m",
             "cát (<2 mm) → sỏi cuội (≥20 mm)": "sand → gravel/cobble", "sỏi (≥2 mm) → cát (<2 mm)": "gravel → sand",
             "Fr ≤ 0,3 → Fr > 0,5": "Fr ≤ 0.3 → > 0.5"}
@@ -70,7 +70,7 @@ def bars(ax, groups, series, values, lo=None, hi=None, width=0.8):
 fig, ax = plt.subplots(figsize=(7.2, 2.4)); ax.axis("off")
 boxes = [("PSDb-2014\nfield table", "1,858 records\n8 severe + 6 warning\nquality flags"),
          ("Evaluation set", "1,253 rows\n370 bridges\nfull HEC-18 (5th ed.)"),
-         ("Corrections", "constant · linear\nXGB · RF · GPR\nln(ys/a) or ln(ys/ys,HEC)"),
+         ("Corrections", "constant · linear\nXGB · RF · GP\nln(ys/a) or ln(ys/ys,HEC)"),
          ("Validation", "random · bridge\n· data source\n+ 6 extrapolation splits"),
          ("Conformal bounds", "pooled · weighted\n· bridge-max\nrow / bridge / source")]
 for i, (t, s) in enumerate(boxes):

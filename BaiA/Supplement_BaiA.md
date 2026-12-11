@@ -50,11 +50,11 @@ The four‑term variant has the same in‑distribution accuracy as the five‑te
 
 ## S3. Extrapolation: bridge‑bootstrap results for all models
 
-Each experiment is one train/test split; uncertainty is from 2,000 bootstrap resamples of test bridges (90% intervals). M3‑S6: four‑term log‑linear correction; M4/RF4: direct XGBoost / random forest; M5/RF5/GPR5: residual XGBoost / random forest / Gaussian process.
+Each experiment is one train/test split; uncertainty is from 2,000 bootstrap resamples of test bridges (90% intervals). M3‑S6: four‑term log‑linear correction; M4/RF4: direct XGBoost / random forest; M5/RF5/GP5: residual XGBoost / random forest / Gaussian process.
 
 **Table S3.** Ratio of extrapolated MAE to the MAE of the same rows under bridge‑grouped CV.
 
-| Experiment | Rows / bridges | M3‑S6 | M4 | M5 | RF4 | RF5 | GPR5 |
+| Experiment | Rows / bridges | M3‑S6 | M4 | M5 | RF4 | RF5 | GP5 |
 |---|---|---|---|---|---|---|---|
 | USA → non‑USA | 91 / 41 | 1.03 [1.00, 1.06] | 1.07 [0.97, 1.16] | 1.22 [1.10, 1.36] | 1.04 [0.92, 1.14] | 1.17 [1.09, 1.26] | 0.95 [0.81, 1.11] |
 | bn ≤ 3 m → 3–5 m | 176 / 60 | 1.06 [1.00, 1.13] | 1.02 [0.89, 1.15] | 1.16 [1.03, 1.30] | 1.02 [0.89, 1.15] | 1.07 [1.00, 1.14] | 1.10 [0.91, 1.30] |
@@ -65,7 +65,7 @@ Each experiment is one train/test split; uncertainty is from 2,000 bootstrap res
 
 **Table S4.** Difference in MAE (m) relative to M3‑S6 on the same test rows. Bold: the 90% interval excludes zero.
 
-| Experiment | M4 | M5 | RF4 | RF5 | GPR5 |
+| Experiment | M4 | M5 | RF4 | RF5 | GP5 |
 |---|---|---|---|---|---|
 | USA → non‑USA | **+0.07 [+0.00, +0.13]** | **+0.07 [+0.01, +0.13]** | +0.06 [-0.01, +0.14] | **+0.11 [+0.04, +0.19]** | +0.01 [-0.10, +0.11] |
 | bn ≤ 3 m → 3–5 m | +0.06 [-0.09, +0.20] | +0.07 [-0.13, +0.25] | +0.04 [-0.16, +0.23] | -0.01 [-0.19, +0.16] | +0.06 [-0.17, +0.26] |
