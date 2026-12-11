@@ -37,13 +37,13 @@ The steps can also be run one by one (same order):
 | 1 | `week1_baselines.py` | `week1_equations_overall.csv`, `week1_eval_set_with_predictions.csv` | Section 4.1 |
 | 2 | `week2_analysis.py` | `week2_*.csv` | Section 4.1, Fig. 2 |
 | 3 | `week3_xgboost.py --reps 10 --trials 60 --jobs 15` | `week3_metrics_summary.csv`, `week3_rq4_split_gap.csv`, `week3_oof_predictions.csv` | Sections 4.2–4.3, Fig. 3 |
-| 4 | `week4_conformal_extrap.py --reps 10 --trials 60 --jobs 15` | `week4_conformal_cv.csv`, `week4_conformal_by_group.csv`, `week4_extrapolation.csv` | Sections 4.4–4.5, Figs. 4–5 |
-| 5 | `week5_formula_sensitivity.py` | `week5_formula_coefficients.csv`, `week5_formula_conformal_factors.csv`, `week5_extrap_bootstrap.csv`, `week5_lab_to_field.csv` | Sections 4.5–4.8, Fig. 6 |
+| 4 | `week4_conformal_extrap.py --reps 10 --trials 60 --jobs 15` | `week4_conformal_cv.csv`, `week4_conformal_by_group.csv`, `week4_extrapolation.csv` | Sections 4.4–4.5, Figs. 5–6 |
+| 5 | `week5_formula_sensitivity.py` | `week5_formula_coefficients.csv`, `week5_formula_conformal_factors.csv`, `week5_extrap_bootstrap.csv`, `week5_lab_to_field.csv` | Sections 4.5–4.8, Figs. 4 and 7 |
 | S2 | `formula_variant_check.py` | `formula_variant_check.csv` | Supplement S2 |
 | S4 | `ciria_check.py` | `ciria_equations.csv`, `ciria_by_covariate.csv`, `ciria_correction_cv.csv` | Table 2, Supplement S4 |
 | S8 | `revision2_analyses.py` | `rev2_variants.csv`, `rev2_coefficients.csv`, `rev2_k_multipliers.csv`, `rev2_*.csv` | final Eq. 2, Tables 3–5, Supplement S8 |
 | S8 | `revision_analyses.py` | `rev_eq2_variants.csv`, `rev_eq2_coefficients.csv`, `rev_k_multipliers.csv`, `rev_strat_timing.csv`, `rev_*.csv` | Eq. 2, Tables 4–6, Supplement S7–S8 |
-| — | `make_figures_en.py` | `BaiA/figures_en/Fig1–Fig6` | Figures |
+| — | `make_figures_en.py` | `BaiA/figures_en/Fig1–Fig7` | Figures |
 | — | `make_supplement.py` | `BaiA/Supplement_BaiA.md` | Supplement |
 
 Notes:

@@ -1,7 +1,7 @@
 """English, publication-style figures for the Bai A manuscript (reads existing output CSVs only).
 
 Run:   python BaiA/make_figures_en.py      (after week1–week5 scripts)
-Writes BaiA/figures_en/Fig1_workflow.png … Fig6_formula_lab_shap.png (300 dpi)
+Writes BaiA/figures_en/Fig1_workflow.png … Fig7_formula.png (300 dpi) and submission_figures/Fig1.pdf … Fig7.pdf
 
 Colours: categorical slots in fixed order (reference palette); one colour per model, never re-assigned.
 """
@@ -44,9 +44,10 @@ plt.rcParams["pdf.fonttype"] = 42          # TrueType fonts embedded in PDF (ASC
 
 def save(fig, name):
     fig.savefig(FIG / name, dpi=300, bbox_inches="tight")
-    # vector PDF for submission: Fig1.pdf ... Fig6.pdf (ASCE accepts TIFF, EPS or PDF with embedded fonts)
-    num = name.split("_")[0]   # file numbering = manuscript numbering (Fig. 1 workflow ... Fig. 6)
-    if num:
+    # vector PDF for submission: Fig1.pdf ... Fig7.pdf (ASCE accepts TIFF, EPS or PDF with embedded fonts)
+    num = name.split("_")[0]   # file numbering = manuscript numbering (Fig. 1 workflow ... Fig. 7)
+    # Fig1.pdf in submission_figures is a hand-finished vector file: never overwrite it once it exists
+    if num and not (num == "Fig1" and (SUB / "Fig1.pdf").exists()):
         fig.savefig(SUB / (num + ".pdf"), bbox_inches="tight")
     plt.close(fig); print("wrote", FIG / name)
 
@@ -93,8 +94,13 @@ sys.path.insert(0, str(HERE)); import equations as eq  # noqa: E402
 raw = {"y/a": ev["y_m"] / ev["a_m"], "a/D50": ev["a_m"] / (ev["D50_mm"] / 1000), "Fr": ev["V_ms"] / np.sqrt(9.81 * ev["y_m"]),
        "V/Vc": ev["V_ms"] / eq.critical_velocity_hec18(ev["y_m"], ev["D50_mm"]), "bn (m)": ev["bn_m"], "θ (độ)": ev["theta0"],
        "D50 (mm)": ev["D50_mm"]}
-fig, axes = plt.subplots(2, 4, figsize=(7.2, 3.9)); axes = axes.ravel()
-for ax, (k, x) in zip(axes, raw.items()):
+# ASCE limit: at most 6 panels per figure. y/a (no trend discussed) and D50 (redundant with a/D50 and bed class) are omitted.
+FIG2_VARS = ["a/D50", "Fr", "V/Vc", "bn (m)", "θ (độ)"]
+fig, axes = plt.subplots(2, 3, figsize=(7.2, 4.4)); axes = axes.ravel()
+for i, ax in enumerate(axes):
+    ax.text(-0.02, 1.04, f"({'abcdef'[i]})", transform=ax.transAxes, fontsize=8.5, weight="bold", color=INK, ha="right")
+for ax, k in zip(axes, FIG2_VARS):
+    x = raw[k]
     ax.scatter(x, ratio, s=2, color=MUTED, alpha=0.25, lw=0, zorder=1)
     bb = b[b["var"] == k]
     ax.errorbar(bb["x_mid"], bb["median_ratio"], yerr=[bb["median_ratio"] - bb["lo90"], bb["hi90"] - bb["median_ratio"]],
@@ -102,7 +108,7 @@ for ax, (k, x) in zip(axes, raw.items()):
     ax.axhline(1, color=INK2, lw=0.7, ls="--"); ax.set_yscale("log"); ax.set_ylim(0.01, 5)
     if k not in ("θ (độ)", "Fr"): ax.set_xscale("log")
     ax.set_xlabel(VAR_EN[k], fontsize=7.5)
-    if ax in (axes[0], axes[4]): ax.set_ylabel("measured / HEC-18")
+    if ax in (axes[0], axes[3]): ax.set_ylabel("measured / HEC-18")
 ax = axes[-1]
 cc = c[c["var"].isin(["Mũi trụ", "Loại đất", "Chế độ (V/Vc)"])].reset_index(drop=True)
 lab_map = {"round": "round nose", "square": "square nose", "sharp": "sharp nose", "circular": "circular",
@@ -114,7 +120,6 @@ ax.set_yticks(range(len(cc))); ax.set_yticklabels([f"{lab_map.get(l, l)} (n={n})
 ax.axvline(1, color=INK2, lw=0.7, ls="--"); ax.set_xscale("log"); ax.set_xlim(0.15, 1.1)
 ax.set_xticks([0.2, 0.3, 0.5, 1.0]); ax.set_xticklabels(["0.2", "0.3", "0.5", "1"]); ax.minorticks_off()
 ax.set_xlabel("median measured / HEC-18", fontsize=7.5)
-fig.suptitle("HEC-18 bias on field data: binned medians with bridge-bootstrap 90% CI", fontsize=9, weight="bold", color=INK)
 fig.tight_layout(); save(fig, "Fig2_hec18_bias.png")
 
 # ------------------------------------------------------------------ Fig 3 accuracy + split inflation
@@ -160,7 +165,7 @@ for j, (meth, lab) in enumerate([("weighted", "bridge-weighted"), ("weighted+Mon
 ax.axhline(0.9, color=INK2, lw=0.7, ls="--"); ax.set_ylim(0.6, 1.0); ax.set_xticks(range(4)); ax.set_xticklabels(order)
 ax.set_ylabel("90% interval coverage"); ax.set_xlabel("pier width bn"); ax.set_title("XGB residual: coverage by width", fontsize=8)
 ax.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=2)
-fig.tight_layout(); save(fig, "Fig4_conformal_levels.png")
+fig.tight_layout(); save(fig, "Fig5_conformal_levels.png")
 
 # ------------------------------------------------------------------ Fig 5 extrapolation
 eb = pd.read_csv(OUT / "week5_extrap_bootstrap.csv"); ex = pd.read_csv(OUT / "week4_extrapolation.csv")
@@ -179,9 +184,9 @@ bars(axes[1], order, ms, {m: 100 * w[f"exc_{key[m]}"] for m in ms}, {m: 100 * w[
      {m: 100 * w[f"exc_{key[m]}_hi"] for m in ms})
 axes[1].axhline(5, color=INK2, lw=0.7, ls="--"); axes[1].set_xticklabels(order, rotation=25, ha="right", fontsize=6.5)
 axes[1].set_ylabel("% rows above 95% bound"); axes[1].set_title("Exceedance under extrapolation (bridge-weighted)", fontsize=8)
-fig.tight_layout(); save(fig, "Fig5_extrapolation.png")
+fig.tight_layout(); save(fig, "Fig6_extrapolation.png")
 
-# ------------------------------------------------------------------ Fig 6 formula, SHAP, lab vs field
+# ------------------------------------------------------------------ Fig 7 closed-form correction (data shared with Fig 4)
 # Eq. 2 (refined closed form, cohesionless and unreported beds): coefficients from revision_analyses.py
 rc = pd.read_csv(OUT / "rev2_coefficients.csv"); rc = rc[rc["variant"].str.startswith("E3:")].set_index("term")["coef"]
 k1 = 2.7
@@ -191,19 +196,20 @@ G6 = (ev["D50_mm"][m] >= 2).astype(float)
 corr = np.exp(rc["const"] + rc["b_gravel"] * G6 + rc["x_log_Fr"] * np.log(Fr6) + rc["x_theta"] * th6 / 90)  # Eq. 2, as measured
 sand = (ev["D50_mm"][m] < 2).to_numpy()
 shap = pd.read_csv(OUT / "week5_shap_importance.csv"); gb = pd.read_csv(OUT / "week5_lab_field_by_aD.csv")
-fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.7))
-ax = axes[0]
-# colours distinct from the model colours used in panel (b) and the lab/field colours in panel (c)
+# Fig 7: closed-form correction (one panel). SHAP is a separate figure (Fig 4): ASCE asks for related panels only.
+fig, ax = plt.subplots(figsize=(4.6, 3.0))
 for sel, lab, col in [(sand, "median, sand", SLOTS[6]), (~sand, "median, gravel/cobble", SLOTS[3])]:
     ax.scatter(aD[sel], corr[sel], s=2.5, lw=0, alpha=0.6, color=col, label=lab)
 ax.scatter(aD, corr * k1, s=2.5, lw=0, alpha=0.35, color=SLOTS[7], label=f"95% bound, one pier (×{k1:.1f})")
 ax.scatter(aD, corr * 2.7 * 4 ** 0.3, s=2.5, lw=0, alpha=0.35, color=MUTED, label="95% bound, four piers (×4.1)")
 ax.axhline(1, color=INK2, lw=0.7, ls="--"); ax.set_xscale("log"); ax.set_yscale("log")
 ax.set_xlabel("a/D50"); ax.set_ylabel("ys,corrected / ys,HEC-18")
-ax.legend(fontsize=5.3, loc="lower right", markerscale=3, handletextpad=0.2, borderaxespad=0.2,
+ax.legend(fontsize=6, loc="lower right", markerscale=3, handletextpad=0.2, borderaxespad=0.2,
           frameon=True, facecolor="white", edgecolor="none", framealpha=0.9)
-ax.set_title("Closed-form correction, Eq. (2)", fontsize=8)
-ax = axes[1]
+fig.tight_layout(); save(fig, "Fig7_formula.png")
+
+# ------------------------------------------------------------------ Fig 4 SHAP attributions
+fig, ax = plt.subplots(figsize=(4.6, 3.0))
 order_f = shap.groupby("feature")["mean_abs_shap"].max().sort_values().tail(7).index
 fe = {"x_log_aD": "ln a/D50", "x_log_ya": "ln y/a", "x_log_VVc": "ln V/Vc", "x_theta": "θ/90", "x_log_Fr": "ln Fr",
       "x_ptype_unknown": "pier type n/r", "x_bed_unknown": "bed type n/r", "x_cohesive": "cohesive", "x_nose_square": "square nose",
@@ -213,5 +219,5 @@ for j, m in enumerate(["M4", "M5"]):
     ax.barh(np.arange(len(order_f)) + (j - 0.5) * 0.4, s["mean_abs_shap"].fillna(0), 0.38, xerr=s["sd"].fillna(0),
             color=MODEL_COLOR[m], label=MODEL_LABEL[m], error_kw=dict(ecolor=INK2, elinewidth=0.6), zorder=2)
 ax.set_yticks(range(len(order_f))); ax.set_yticklabels([fe.get(f, f) for f in order_f], fontsize=6.5)
-ax.set_xlabel("mean |SHAP| (log units)"); ax.legend(fontsize=6, loc="lower right"); ax.set_title("SHAP, 10 bridge-CV repeats", fontsize=8)
-fig.tight_layout(); save(fig, "Fig6_formula_shap_lab.png")
+ax.set_xlabel("mean |SHAP| (log units)"); ax.legend(fontsize=6, loc="lower right")
+fig.tight_layout(); save(fig, "Fig4_shap.png")

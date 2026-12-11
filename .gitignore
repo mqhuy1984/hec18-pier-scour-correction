@@ -19,6 +19,7 @@
 /BaiA/*
 !/BaiA/*.py
 !/BaiA/run_all.ps1
+!/BaiA/build_manuscript.ps1
 !/BaiA/requirements.txt
 !/BaiA/P1_P7_input_template.csv
 !/BaiA/Supplement_BaiA.md
